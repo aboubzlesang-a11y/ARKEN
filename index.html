@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARKEN | Équipement Multi-Sports Officiel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           STYLE (CSS)
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        :root {
+            --dark-bg: #111111;
+            --light-bg: #f4f4f4;
+            --border-color: #e5e5e5;
+            --jd-yellow: #ffdd00;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: #000;
+        }
+
+        /* BANNIÈRE DÉFILANTE */
+        .top-announcement {
+            background-color: var(--dark-bg);
+            color: #fff;
+            overflow: hidden;
+            padding: 10px 0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .ticker {
+            display: inline-block;
+            white-space: nowrap;
+            animation: defilement 15s linear infinite;
+        }
+
+        @keyframes defilement {
+            0% {
+                transform: translate3d(100%, 0, 0);
+            }
+
+            100% {
+                transform: translate3d(-100%, 0, 0);
+            }
+        }
+
+        /* HEADER */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 15px 5%;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #000;
+        }
+
+        .menu-burger {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .search-container {
+            position: relative;
+            flex-grow: 1;
+            max-width: 600px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: none;
+            background-color: #f0f0f0;
+            font-size: 13px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .search-container input:focus {
+            background-color: #e5e5e5;
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .cart-icon {
+            font-size: 24px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        #cart-count {
+            position: absolute;
+            top: -5px;
+            right: -10px;
+            background-color: #ff3333;
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            font-weight: 700;
+        }
+
+        /* NAVIGATION DESKTOP */
+        .category-bar {
+            display: flex;
+            justify-content: center;
+            background-color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding: 5px 0;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: none;
+            border: none;
+            padding: 15px 20px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cat-btn.active::after,
+        .cat-btn:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #000;
+        }
+
+        /* SLIDER / CARROUSEL */
+        .slider-container {
+            position: relative;
+            height: 50vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .slider {
+            width: 100%;
+            height: 100%;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            color: #fff;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            background-color: var(--jd-yellow);
+            color: #000;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .slide-content h1 {
+            font-size: 50px;
+            font-weight: 900;
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .slide-content p {
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .btn-shop {
+            display: inline-block;
+            background-color: #fff;
+            color: #000;
+            padding: 15px 40px;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 13px;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .btn-shop:hover {
+            background-color: #000;
+            color: #fff;
+        }
+
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            border: none;
+            width: 45px;
+            height: 45px;
+            cursor: pointer;
+            font-size: 20px;
+            z-index: 2;
+            border-radius: 50%;
+        }
+
+        .slider-arrow:hover {
+            background-color: #000;
+        }
+
+        .prev {
+            left: 20px;
+        }
+
+        .next {
+            right: 20px;
+        }
+
+        /* GRILLE PRODUITS */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 5%;
+        }
+
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 30px;
+        }
+
+        .main-header h2 {
+            font-weight: 900;
+            font-size: 26px;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background-color: #000;
+            color: #fff;
+            padding: 4px 8px;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        .img-container {
+            width: 100%;
+            height: 320px;
+            overflow: hidden;
+            margin-bottom: 15px;
+            background-color: #f7f7f7;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-info h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            min-height: 40px;
+        }
+
+        .stars {
+            color: #ffa500;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-add:hover {
+            background-color: #333;
+        }
+
+        /* PANIER SIDEBAR */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100%;
+            background-color: #fff;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+            transition: right 0.3s cubic-bezier(0.1, 0.9, 0.2, 1);
+            z-index: 1000;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+        }
+
+        .cart-header h3 {
+            font-weight: 900;
+        }
+
+        .close-cart {
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .cart-items-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #999;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn-remove:hover {
+            color: red;
+        }
+
+        .cart-footer {
+            border-top: 2px solid #000;
+            padding-top: 20px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            padding: 18px;
+            border: none;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        /* MENU MOBILE */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100%;
+            background-color: #fff;
+            z-index: 1001;
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mobile-menu.open {
+            left: 0;
+        }
+
+        .close-menu {
+            align-self: flex-end;
+            font-size: 24px;
+            cursor: pointer;
+            margin-bottom: 30px;
+        }
+
+        .cat-btn-mobile {
+            display: block;
+            width: 100%;
+            background: none;
+            border: none;
+            text-align: left;
+            padding: 12px 0;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .cat-btn-mobile.active {
+            color: #ff3333;
+        }
+
+        /* NOTIFICATION TOAST */
+        .toast {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #111;
+            color: #fff;
+            padding: 15px 30px;
+            font-weight: 700;
+            font-size: 14px;
+            z-index: 2000;
+            transition: bottom 0.4s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            .menu-burger {
+                display: block;
+            }
+
+            .category-bar {
+                display: none;
+            }
+
+            .search-container {
+                max-width: 100%;
+                order: 3;
+                width: 100%;
+            }
+
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            .slide-content h1 {
+                font-size: 32px;
+            }
+
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- BARRE D'ANNONCES -->
+    <div class="top-announcement">
+        <div class="ticker-wrap">
+            <div class="ticker">
+                <span>🔥 CODE PROMO : MULTISPORT10 (-10% sur tout le site) • </span>
+                <span>🚚 LIVRAISON GRATUITE DÈS 50€ D'ACHAT • </span>
+                <span>🔄 SATISFAIT OU REMBOURSÉ SOUS 30 JOURS • </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRE DE NAVIGATION -->
+    <header>
+        <div class="header-container">
+            <div class="menu-burger" onclick="toggleMenu()">☰</div>
+            <div class="logo">ARKEN</div>
+
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Rechercher maillot, ballon, sac, gourde..."
+                    onkeyup="applyFilters()">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="header-right">
+                <div class="cart-icon" onclick="toggleCart()">
+                    💼 <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENU MOBILE LATÉRAL -->
+    <div id="mobile-menu" class="mobile-menu">
+        <span class="close-menu" onclick="toggleMenu()">✕</span>
+        <nav>
+            <button class="cat-btn-mobile active" onclick="filterCategory('all', this)">Tout voir</button>
+            <button class="cat-btn-mobile" onclick="filterCategory('foot', this)">Football</button>
+            <button class="cat-btn-mobile" onclick="filterCategory('basket', this)">Basketball</button>
+            <button class="cat-btn-mobile" onclick="filterCategory('natation', this)">Natation</button>
+            <button class="cat-btn-mobile" onclick="filterCategory('fitness-running', this)">Fitness & Running</button>
+            <button class="cat-btn-mobile" onclick="filterCategory('accessoires', this)">Sacs & Accessoires</button>
+        </nav>
+    </div>
+
+    <!-- BARRE DE NAVIGATION CATÉGORIES (DESKTOP) -->
+    <div class="category-bar">
+        <button class="cat-btn active" onclick="filterCategory('all', this)">Tout voir</button>
+        <button class="cat-btn" onclick="filterCategory('foot', this)">Football</button>
+        <button class="cat-btn" onclick="filterCategory('basket', this)">Basketball</button>
+        <button class="cat-btn" onclick="filterCategory('natation', this)">Natation</button>
+        <button class="cat-btn" onclick="filterCategory('fitness-running', this)">Fitness & Running</button>
+        <button class="cat-btn" onclick="filterCategory('accessoires', this)">Sacs & Accessoires</button>
+    </div>
+
+    <!-- CARROUSEL DE BANNIÈRES -->
+    <section class="slider-container">
+        <div class="slider">
+            <!-- Slide 1 -->
+            <div class="slide active"
+                style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1400&q=80');">
+                <div class="slide-content">
+                    <span class="hero-tag">SÉLECTION OLYMPIQUE</span>
+                    <h1>ÉQUIPEMENT MULTI-SPORTS</h1>
+                    <p>Du terrain à la piscine, équipe-toi avec le meilleur matériel technique.</p>
+                    <a href="#produits" class="btn-shop">VOIR LA SÉLECTION</a>
+                </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="slide"
+                style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=1400&q=80');">
+                <div class="slide-content">
+                    <span class="hero-tag" style="background-color: #ff3333; color: #fff;">PROMO MATCH</span>
+                    <h1>PRÊT POUR LA VICTOIRE</h1>
+                    <p>Découvre nos ballons officiels, maillots et packs d'entraînement.</p>
+                    <a href="#produits" class="btn-shop">DÉCOUVRIR</a>
+                </div>
+            </div>
+        </div>
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+    </section>
+
+    <!-- SECTION PRINCIPALE -->
+    <main id="produits">
+        <div class="main-header">
+            <h2>TOUT LE CATALOGUE SPORT</h2>
+            <p id="items-found">18 articles disponibles</p>
+        </div>
+
+        <div class="product-grid" id="product-grid">
+            <!-- Injecté dynamiquement -->
+        </div>
+    </main>
+
+    <!-- PANIER LATÉRAL -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>MON PANIER</h3>
+            <span class="close-cart" onclick="toggleCart()">✕</span>
+        </div>
+        <div id="cart-items" class="cart-items-container">
+            <!-- Injecté dynamiquement -->
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total :</span>
+                <div><span id="cart-total">0.00</span> €</div>
+            </div>
+            <button class="btn-checkout" onclick="checkoutAlert()">PASSER LA COMMANDE</button>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POP-UP -->
+    <div id="toast-notification" class="toast">Article ajouté au panier ! ✔</div>
+
+    <!-- ==========================================
+       LOGIQUE (JAVASCRIPT)
+       ========================================== */ -->
+    <script>
+        // BASE DE DONNÉES ENRICHIE DE 18 ARTICLES (FOOT, BASKET, NATATION, ETC.)
+        const products = [
+            // FOOTBALL
+            { id: 1, name: "Ballon de Football Match Officiel T5", category: "foot", price: 29.99, image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=500&q=80", badge: "Populaire", stars: "★★★★★" },
+            { id: 2, name: "Gants de Gardien Pro-Grip GripMax", category: "foot", price: 24.50, image: "https://images.unsplash.com/photo-1516731415730-0c641e04de1c?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 3, name: "Chaussettes de Football Anti-dérapantes", category: "foot", price: 11.99, image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=500&q=80", badge: "New", stars: "★★★★☆" },
+
+            // BASKETBALL
+            { id: 4, name: "Ballon de Basket Indoor/Outdoor T7", category: "basket", price: 34.99, image: "https://images.unsplash.com/photo-1519766304817-4f37bda74a27?auto=format&fit=crop&w=500&q=80", badge: "Top Ventes", stars: "★★★★★" },
+            { id: 5, name: "Maillot de Basket Homme AeroFit", category: "basket", price: 27.99, image: "https://images.unsplash.com/photo-1544698310-74ea9d1c8258?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 6, name: "Manchon de Compression Bras Basketball", category: "basket", price: 9.99, image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★☆☆" },
+
+            // NATATION
+            { id: 7, name: "Lunettes de Natation Miroir Anti-Buée", category: "natation", price: 19.99, image: "https://images.unsplash.com/photo-1551854838-212c50b4c184?auto=format&fit=crop&w=500&q=80", badge: "Exclusif", stars: "★★★★★" },
+            { id: 8, name: "Bonnet de Bain Silicone Haute Élasticité", category: "natation", price: 7.50, image: "https://images.unsplash.com/photo-1600881333168-2ef49b341f30?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 9, name: "Maillot de Bain Une Pièce Athlétique Femme", category: "natation", price: 32.00, image: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=500&q=80", badge: "Promo", stars: "★★★★☆" },
+
+            // FITNESS & RUNNING
+            { id: 10, name: "Legging de Compression Pro Femme", category: "fitness-running", price: 39.99, image: "https://images.unsplash.com/photo-1506152983158-b4a74a01c721?auto=format&fit=crop&w=500&q=80", badge: "Premium", stars: "★★★★★" },
+            { id: 11, name: "Short de Course 2-en-1 Ultra-Léger Homme", category: "fitness-running", price: 34.99, image: "https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★★" },
+            { id: 12, name: "T-Shirt Technique Respirant Homme", category: "fitness-running", price: 24.99, image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 13, name: "Brassière de Sport Maintien Supérieur", category: "fitness-running", price: 24.99, image: "https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=500&q=80", badge: "New", stars: "★★★★☆" },
+
+            // SACS & ACCESSOIRES
+            { id: 14, name: "Sac de Sport Pro Grand Compartiment", category: "accessoires", price: 44.99, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80", badge: "Best", stars: "★★★★★" },
+            { id: 15, name: "Sac de Gym à Cordons Léger Imprenable", category: "accessoires", price: 14.99, image: "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 16, name: "Gourde Isotherme Acier Inox 750ml", category: "accessoires", price: 24.99, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★★" },
+            { id: 17, name: "Serviette Microfibre XL Séchage Rapide", category: "accessoires", price: 18.50, image: "https://images.unsplash.com/photo-1594911774802-8822a707cbb3?auto=format&fit=crop&w=500&q=80", badge: "", stars: "★★★★☆" },
+            { id: 18, name: "Bandes Élastiques de Fitness (Pack de 3)", category: "accessoires", price: 12.99, image: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=500&q=80", badge: "Kit", stars: "★★★★☆" }
+        ];
+
+        let cart = [];
+        let currentCategory = 'all';
+        let currentSlide = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            displayProducts(products);
+            startSliderAuto();
+        });
+
+        // FILTRAGE ET RECHERCHE INTERACTIVE
+        function displayProducts(productsToDisplay) {
+            const grid = document.getElementById("product-grid");
+            const countDisplay = document.getElementById("items-found");
+            grid.innerHTML = "";
+            countDisplay.innerText = `${productsToDisplay.length} article(s) trouvé(s)`;
+
+            productsToDisplay.forEach(product => {
+                const badgeHTML = product.badge ? `<div class="badge">${product.badge}</div>` : '';
+                const card = document.createElement("div");
+                card.classList.add("product-card");
+                card.innerHTML = `
+                    ${badgeHTML}
+                    <div class="img-container"><img src="${product.image}" alt="${product.name}"></div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <div class="stars">${product.stars}</div>
+                        <p class="price">${product.price.toFixed(2)} €</p>
+                    </div>
+                    <button class="btn-add" onclick="addToCart(${product.id})">Ajouter au panier</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterCategory(category, buttonElement) {
+            currentCategory = category;
+            document.querySelectorAll(".cat-btn, .cat-btn-mobile").forEach(btn => btn.classList.remove("active"));
+            buttonElement.classList.add("active");
+            document.getElementById("mobile-menu").classList.remove("open");
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById("search-bar").value.toLowerCase();
+            const filtered = products.filter(product => {
+                const matchesCategory = (currentCategory === 'all' || product.category === currentCategory);
+                const matchesSearch = product.name.toLowerCase().includes(query);
+                return matchesCategory && matchesSearch;
+            });
+            displayProducts(filtered);
+        }
+
+        // PANIER SIDEBAR ET MENU MOBILE
+        function toggleCart() { document.getElementById("cart-sidebar").classList.toggle("open"); }
+        function toggleMenu() { document.getElementById("mobile-menu").classList.toggle("open"); }
+
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            if (product) {
+                cart.push(product);
+                updateCart();
+                showToast();
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById("cart-count").innerText = cart.length;
+            const cartContainer = document.getElementById("cart-items");
+            cartContainer.innerHTML = "";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price;
+                const itemRow = document.createElement("div");
+                itemRow.classList.add("cart-item");
+                itemRow.innerHTML = `
+                    <div>
+                        <h4 style="font-size:13px; font-weight:700;">${item.name}</h4>
+                        <p style="font-weight:900; margin-top:3px;">${item.price.toFixed(2)} €</p>
+                    </div>
+                    <button class="btn-remove" onclick="removeFromCart(${index})">✕</button>
+                `;
+                cartContainer.appendChild(itemRow);
+            });
+            document.getElementById("cart-total").innerText = total.toFixed(2);
+        }
+
+        function showToast() {
+            const toast = document.getElementById("toast-notification");
+            toast.classList.add("show");
+            setTimeout(() => { toast.classList.remove("show"); }, 2000);
+        }
+
+        // CARROUSEL DE BANNIÈRES
+        function showSlide(index) {
+            const slides = document.querySelectorAll(".slide");
+            if (index >= slides.length) currentSlide = 0;
+            else if (index < 0) currentSlide = slides.length - 1;
+            else currentSlide = index;
+
+            slides.forEach(slide => slide.classList.remove("active"));
+            slides[currentSlide].classList.add("active");
+        }
+
+        function changeSlide(direction) { showSlide(currentSlide + direction); }
+        function startSliderAuto() { setInterval(() => { changeSlide(1); }, 6000); }
+
+        function checkoutAlert() {
+            if (cart.length === 0) alert("Votre panier est vide !");
+            else {
+                alert("Commande validée sur ARKEN MULTI-SPORTS ! Merci de votre visite.");
+                cart = [];
+                updateCart();
+                toggleCart();
+            }
+        }
+    </script>
+</body>
+
+</html>
